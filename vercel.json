@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "policy-contract-qa-frontend",
+  "outputDirectory": "frontend",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://YOUR_BACKEND_HOST.onrender.com/api/$1"
+    }
+  ]
+}

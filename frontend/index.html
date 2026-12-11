@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policy Q and A — Citation-Grounded RAG</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+        </div>
+        <div>
+          <h1>Policy Q and A</h1>
+          <p class="subtitle">Citation-grounded retrieval with strict anti-hallucination checks</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span id="healthBadge" class="pill pill-neutral">Connecting...</span>
+      </div>
+    </header>
+
+    <div id="errorBanner" class="error-banner hidden" role="alert">
+      <span id="errorMessage"></span>
+      <button id="dismissErrorBtn" type="button" class="btn-icon" aria-label="Dismiss error">&times;</button>
+    </div>
+
+    <main class="workspace-grid">
+      <!-- Left Document & Upload Panel -->
+      <aside class="panel doc-panel" aria-label="Document selection and upload">
+        <div class="panel-header">
+          <h2>Document</h2>
+          <span id="docCountBadge" class="pill pill-subtle">0 docs</span>
+        </div>
+
+        <div class="upload-box" id="uploadDropzone">
+          <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden />
+          <button type="button" id="uploadBtn" class="btn btn-secondary btn-full">
+            Upload PDF
+          </button>
+          <p class="helper-text">
+            Upload a policy, handbook, or contract PDF (up to 25 MB), or select a pre-loaded sample below.
+          </p>
+          <div id="uploadStatus" class="upload-status hidden"></div>
+        </div>
+
+        <div class="doc-list-section">
+          <div class="section-label">Available Documents</div>
+          <div id="docList" class="doc-list" role="radiogroup" aria-label="Select document">
+            <div class="skeleton-card">Loading indexed documents...</div>
+          </div>
+        </div>
+
+        <div class="sample-prompts-section">
+          <div class="section-label">Quick Try Questions</div>
+          <div id="quickPrompts" class="quick-prompts"></div>
+        </div>
+      </aside>
+
+      <!-- Right Chat / Q&A Panel -->
+      <section class="panel qa-panel" aria-label="Ask a question">
+        <div class="panel-header qa-header">
+          <div>
+            <h2>Ask a question</h2>
+            <p id="activeDocSummary" class="active-doc-summary">Select a document to begin</p>
+          </div>
+          <button type="button" id="clearHistoryBtn" class="btn btn-ghost hidden">Clear history</button>
+        </div>
+
+        <div id="qaHistory" class="qa-history">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-badge">Strict Grounding Enabled</div>
+            <h3>The answer will appear here with its source.</h3>
+            <p>
+              Every grounded response cites the exact <strong>page number</strong> and
+              <strong>verbatim quoted passage</strong>. If the document does not contain enough evidence,
+              the system replies <code>Not found in document</code> instead of guessing.
+            </p>
+          </div>
+        </div>
+
+        <form id="queryForm" class="query-bar">
+          <input
+            type="text"
+            id="questionInput"
+            class="question-input"
+            placeholder="Ask about this document..."
+            autocomplete="off"
+            maxlength="1000"
+            required
+          />
+          <button type="submit" id="askBtn" class="btn btn-primary">
+            <span class="btn-label">Ask</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Optional override for decoupled static hosting (e.g. Vercel -> Render backend) -->
+  <script>
+    window.POLICY_QA_API_BASE = window.POLICY_QA_API_BASE || "";
+  </script>
+  <script src="/app.js"></script>
+</body>
+</html>

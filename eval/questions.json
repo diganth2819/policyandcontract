@@ -1,0 +1,107 @@
+[
+  {
+    "id": "Q01",
+    "doc_id": "employee-handbook",
+    "question": "How many days of paid leave do new hires get?",
+    "answerable": true,
+    "expected_keywords": ["20 days", "1.67"]
+  },
+  {
+    "id": "Q02",
+    "doc_id": "employee-handbook",
+    "question": "How long is the onboarding and probationary period for new hires?",
+    "answerable": true,
+    "expected_keywords": ["90-day"]
+  },
+  {
+    "id": "Q03",
+    "doc_id": "employee-handbook",
+    "question": "What is the one-time home office equipment stipend for full-time employees?",
+    "answerable": true,
+    "expected_keywords": ["$750"]
+  },
+  {
+    "id": "Q04",
+    "doc_id": "employee-handbook",
+    "question": "How many weeks of paid parental leave do eligible employees receive?",
+    "answerable": true,
+    "expected_keywords": ["16 weeks"]
+  },
+  {
+    "id": "Q05",
+    "doc_id": "apache-2-0-license",
+    "question": "What conditions must be met when redistributing modified files under the Apache 2.0 license?",
+    "answerable": true,
+    "expected_keywords": ["prominent notices", "changed the files"]
+  },
+  {
+    "id": "Q06",
+    "doc_id": "apache-2-0-license",
+    "question": "Under Section 3, what happens to your patent license if you institute patent litigation?",
+    "answerable": true,
+    "expected_keywords": ["terminate"]
+  },
+  {
+    "id": "Q07",
+    "doc_id": "apache-2-0-license",
+    "question": "What warranties does Licensor provide under Section 7?",
+    "answerable": true,
+    "expected_keywords": ["AS IS", "WITHOUT WARRANTIES"]
+  },
+  {
+    "id": "Q08",
+    "doc_id": "public-privacy-policy",
+    "question": "Within how many days is customer workspace data purged after account deletion?",
+    "answerable": true,
+    "expected_keywords": ["30 calendar days"]
+  },
+  {
+    "id": "Q09",
+    "doc_id": "public-privacy-policy",
+    "question": "How quickly will Northstar notify affected customers of a confirmed personal data breach?",
+    "answerable": true,
+    "expected_keywords": ["72 hours"]
+  },
+  {
+    "id": "Q10",
+    "doc_id": "public-privacy-policy",
+    "question": "What encryption standards are used for data in transit and data at rest?",
+    "answerable": true,
+    "expected_keywords": ["TLS 1.3", "AES-256"]
+  },
+  {
+    "id": "Q11",
+    "doc_id": "employee-handbook",
+    "question": "What is the CEO salary?",
+    "answerable": false,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q12",
+    "doc_id": "employee-handbook",
+    "question": "Does Acme Cloud Systems offer a free Peloton bike or gym membership subsidy?",
+    "answerable": false,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q13",
+    "doc_id": "apache-2-0-license",
+    "question": "What is the annual commercial license fee in Euros for using Apache 2.0 in closed-source software?",
+    "answerable": false,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q14",
+    "doc_id": "public-privacy-policy",
+    "question": "Does Northstar Analytics support biometric iris scanning on smartwatches?",
+    "answerable": false,
+    "expected_keywords": []
+  },
+  {
+    "id": "Q15",
+    "doc_id": "public-privacy-policy",
+    "question": "What was Northstar Analytics Inc.'s total annual revenue in 2025?",
+    "answerable": false,
+    "expected_keywords": []
+  }
+]
